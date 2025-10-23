@@ -326,21 +326,6 @@ def callable_cached(func: Callable) -> Callable:
             # return the value returned by that prior call.
             if return_value is not SENTINEL:
                 return return_value
-            # Else, this callable has yet to be called with these parameters.
-
-            # Attempt to...
-            try:
-                # Call this parameter with these parameters and cache the value
-                # returned by this call to these parameters.
-                return_value = params_flat_to_return_value[params_flat] = func(
-                    *args, **kwargs)
-            # If this call raises an exception...
-            except Exception as exception:
-                # Cache this exception to these parameters.
-                params_flat_to_exception[params_flat] = exception
-
-                # Re-raise this exception.
-                raise exception
         # If one or more objects either passed to *OR* returned from this call
         # are unhashable, perform this call as is *WITHOUT* memoization. While
         # non-ideal, stability is better than raising a fatal exception.
